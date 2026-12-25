@@ -18,3 +18,4 @@ __pycache__/
 !/Mauve-preview.png
 !/Pocket Moon layout.png
 !/Pocket Moon XP 4K.png
+!.env.example

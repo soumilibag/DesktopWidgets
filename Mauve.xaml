@@ -82,7 +82,7 @@
 <Path Canvas.Left="278" Canvas.Top="95" Fill="#081831" Data="M0 0 L-7.420000000000001 23.85 -3.1799999999999997 21.73 -10.600000000000001 39.22 -4.77 36.57 -12.719999999999999 53 12.719999999999999 53 4.77 36.57 10.600000000000001 39.22 3.1799999999999997 21.73 7.420000000000001 23.85Z"/>
 
 </Canvas></Canvas>
-<StackPanel Margin="16,12,0,0"><TextBlock Name="Greeting" FontSize="14" FontWeight="SemiBold" Foreground="#E0EFFF"/>
+<StackPanel Margin="16,12,0,0"><TextBlock Name="Greeting" Width="181" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis" FontSize="14" FontWeight="SemiBold" Foreground="#E0EFFF"/>
 <StackPanel Orientation="Horizontal"><TextBlock Name="Time" FontFamily="Georgia" FontSize="40"/><TextBlock Name="Am" VerticalAlignment="Bottom" Margin="5,0,0,7" FontSize="13"/></StackPanel>
 <TextBlock Name="Date" FontSize="12" Foreground="#E5F0FF"/></StackPanel>
 <Border Height="56" VerticalAlignment="Bottom" Background="#09172D" CornerRadius="0,0,17,17" BorderBrush="#3B5271" BorderThickness="0,1,0,0" Padding="11,0,7,0">
@@ -111,11 +111,11 @@
 </DockPanel></Border>
 <Border Name="Weather" Style="{StaticResource card}" Canvas.Top="360" Height="94" ToolTip="Open-Meteo">
 <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#275BA0" Offset="0"/><GradientStop Color="#508FC9" Offset=".68"/><GradientStop Color="#73AFDA" Offset="1"/></LinearGradientBrush></Border.Background>
-<Grid><StackPanel><TextBlock Text="Kolkata" FontWeight="SemiBold" FontSize="15"/><TextBlock Name="Temp" FontWeight="Light" FontSize="36"/></StackPanel><StackPanel HorizontalAlignment="Right" VerticalAlignment="Center"><TextBlock Name="Sky" Foreground="#FFE695" FontSize="28" HorizontalAlignment="Right"/><TextBlock Name="Conditions" Text="Updating…"/></StackPanel></Grid></Border>
+<Grid><StackPanel><TextBlock Name="City" HorizontalAlignment="Left" MaxWidth="114" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" FontSize="15"/><TextBlock Name="Temp" FontWeight="Light" FontSize="36"/></StackPanel><StackPanel HorizontalAlignment="Right" VerticalAlignment="Center"><TextBlock Name="Sky" Foreground="#FFE695" FontSize="28" HorizontalAlignment="Right"/><TextBlock Name="Conditions" Text="Updating…"/></StackPanel></Grid></Border>
 <Border Name="Network" Style="{StaticResource card}" Canvas.Left="294" Canvas.Top="360" Width="137" Height="94" Padding="11,9"><StackPanel><TextBlock Text="NETWORK" Foreground="#CCCFD7" FontSize="11"/><TextBlock Name="Down" FontSize="16" Margin="0,5,0,0" Foreground="#59B8FF"/><TextBlock Name="Up" Foreground="#FFC16F" FontSize="14"/></StackPanel></Border>
 <Border Name="Activity" Style="{StaticResource card}" Canvas.Left="441" Canvas.Top="360" Width="137" Height="94" Padding="11,9" ToolTip="Active time today while Mauve runs. Pauses after a minute idle."><StackPanel><TextBlock Text="SCREEN TIME" Foreground="#CCCFD7" FontSize="11"/><TextBlock Name="Screen" FontSize="23"/><TextBlock Text="Today" Foreground="#A8ABB2"/></StackPanel></Border>
 <Border Name="Github" Style="{StaticResource card}" Canvas.Top="464" Height="142" Padding="12,8"><DockPanel>
-<DockPanel Height="34" DockPanel.Dock="Top"><StackPanel DockPanel.Dock="Right"><TextBlock Name="Today" HorizontalAlignment="Right" FontWeight="Bold" FontSize="16" Foreground="#49D76C"/><TextBlock Name="TodayLabel" Foreground="#B5B7BF" FontSize="10"/></StackPanel><StackPanel><TextBlock Text="soumilibag" FontSize="14" FontWeight="SemiBold"/><TextBlock Name="Events" Text="Updating…" Foreground="#C0C2CA" FontSize="11"/></StackPanel></DockPanel>
+<DockPanel Height="34" DockPanel.Dock="Top"><StackPanel DockPanel.Dock="Right"><TextBlock Name="Today" HorizontalAlignment="Right" FontWeight="Bold" FontSize="16" Foreground="#49D76C"/><TextBlock Name="TodayLabel" Foreground="#B5B7BF" FontSize="10"/></StackPanel><StackPanel><TextBlock Name="GithubName" TextTrimming="CharacterEllipsis" FontSize="14" FontWeight="SemiBold"/><TextBlock Name="Events" Text="Updating…" Foreground="#C0C2CA" FontSize="11"/></StackPanel></DockPanel>
 <UniformGrid Name="Heat" Columns="22" Rows="7" Margin="0,6,0,0"/></DockPanel></Border>
 <Border Name="Leetcode" Style="{StaticResource card}" Canvas.Top="464" Canvas.Left="294" Height="142" ToolTip="Distinct accepted problems per day. + means partial data. A dash means unknown."><StackPanel>
 <DockPanel><TextBlock Name="Solved" Foreground="#FFB03E" DockPanel.Dock="Right" VerticalAlignment="Center" FontWeight="SemiBold"/><TextBlock Text="LeetCode" FontSize="14" FontWeight="SemiBold"/></DockPanel>

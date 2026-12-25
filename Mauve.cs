@@ -116,7 +116,7 @@ partial class Mauve {
  if(minute==now.Hour*60+now.Minute)return;
  minute=now.Hour*60+now.Minute;
  Txt("Date",now.ToString("dddd, d MMMM"));
- Txt("Greeting",(now.Hour<5?"Late night":now.Hour<12?"Good morning":now.Hour<17?"Good afternoon":"Good evening")+", Soumili");
+ Txt("Greeting",(now.Hour<5?"Late night":now.Hour<12?"Good morning":now.Hour<17?"Good afternoon":"Good evening")+(displayName.Length==0?"":", "+displayName));
  Txt("Time",now.ToString("h:mm",CultureInfo.InvariantCulture));Txt("Am",now.ToString("tt",CultureInfo.InvariantCulture));}
  static void Stats(){
  if((DateTime.UtcNow-trimmed).TotalSeconds>=30&&!Get<Button>("ClearRam").IsEnabled){Get<Button>("ClearRam").IsEnabled=true;Txt("RamResult","Mauve only");}
@@ -138,29 +138,33 @@ partial class Mauve {
  Txt("Down","↓ "+Rate(valid?(a-rx)/sec:-1));Txt("Up","↑ "+Rate(valid?(b-tx)/sec:-1));rx=a;tx=b;
  }catch(NetworkInformationException){Txt("Down","Offline");Txt("Up","");}}
  static void Persist(){Save("screen",day.ToString("yyyyMMdd")+" "+(int)active);}
- static bool preview;
+ static bool preview,sample;
  static string Fetch(int i){
- var req=(HttpWebRequest)WebRequest.Create(new[]{"https://api.open-meteo.com/v1/forecast?latitude=22.57&longitude=88.36&current=temperature_2m,weather_code,relative_humidity_2m&timezone=Asia%2FKolkata","https://github.com/users/soumilibag/contributions?from="+DateTime.Today.ToString("yyyy")+"-01-01&to="+DateTime.Today.ToString("yyyy-MM-dd"),"https://leetcode.com/graphql/"}[i]);
+ string url=i==0?ForecastUrl():i==1?
+ "https://github.com/users/"+Uri.EscapeDataString(githubUser)+"/contributions?from="+DateTime.Today.Year+"-01-01&to="+DateTime.Today.ToString("yyyy-MM-dd"):
+ "https://leetcode.com/graphql/";
+ var req=(HttpWebRequest)WebRequest.Create(url);
  req.UserAgent="MauveDesktop/1.0";req.Timeout=12000;req.ReadWriteTimeout=12000;req.AutomaticDecompression=DecompressionMethods.GZip;
  if(i==2){
- req.Method="POST";req.ContentType="application/json";req.Referer="https://leetcode.com/u/soumilibag/";
- var query="query { matchedUser(username:\"soumilibag\"){submitStatsGlobal {acSubmissionNum { difficulty count }}} recentAcSubmissionList(username:\"soumilibag\", limit: 100){timestamp titleSlug}}";
- using(var writer=new StreamWriter(req.GetRequestStream()))writer.Write(new JavaScriptSerializer().Serialize(new{query}));}
+ req.Method="POST";req.ContentType="application/json";req.Referer="https://leetcode.com/u/"+Uri.EscapeDataString(leetcodeUser)+"/";
+ var query="query Activity($username: String!) { matchedUser(username:$username){submitStatsGlobal {acSubmissionNum { difficulty count }}} recentAcSubmissionList(username:$username, limit:100){timestamp titleSlug}}";
+ var payload=new {query,variables=new {username=leetcodeUser}};
+ using(var writer=new StreamWriter(req.GetRequestStream()))writer.Write(new JavaScriptSerializer().Serialize(payload));}
  using(var response=req.GetResponse())using(var reader=new StreamReader(response.GetResponseStream()))return reader.ReadToEnd();}
  static void Data(int i,string json){
  if(i==1){Github(json);return;}
  dynamic obj=new JavaScriptSerializer().DeserializeObject(json);
  if(i==0){dynamic c=obj["current"];int code=c["weather_code"];
  string desc=code==0?"Clear":code<3?"Partly cloudy":code==3?"Overcast":code<50?"Fog":code<60?"Drizzle":code<70?"Rain":code<80?"Snow":code<90?"Showers":"Storms";
- Txt("Sky",code==0?(DateTime.Now.Hour<6||DateTime.Now.Hour>=18?"☾":"☀"):code<50?"☁":"☂");Txt("Temp",Math.Round((double)c["temperature_2m"])+"°C");Txt("Conditions",desc+"  ·  "+c["relative_humidity_2m"]+"% humidity");return;}
+ Txt("Sky",code==0?((int)c["is_day"]==0?"☾":"☀"):code<50?"☁":"☂");Txt("Temp",Math.Round((double)c["temperature_2m"])+"°C");Txt("Conditions",desc+"  ·  "+c["relative_humidity_2m"]+"% humidity");return;}
  dynamic data=obj["data"];
  foreach(dynamic row in data["matchedUser"]["submitStatsGlobal"]["acSubmissionNum"])if(row["difficulty"]=="All")Txt("Solved",row["count"]+" solved");
- var history=new HashSet<string>(Read("accepted").Split('\n').Where(x=>x.Length>9));
+ var history=new HashSet<string>(Read(HistoryKey).Split('\n').Where(x=>x.Length>9));
  var epoch=new DateTime(1970,1,1,0,0,0,DateTimeKind.Utc);
  object[] recent=data["recentAcSubmissionList"];
  foreach(dynamic sub in recent)history.Add(sub["timestamp"]+" "+sub["titleSlug"]);
  var dates=history.Select(x=>new{date=epoch.AddSeconds(double.Parse(x.Split(' ')[0])).ToLocalTime().Date,slug=x.Split(' ')[1],line=x}).OrderByDescending(x=>x.date).ToList();
- if(!preview)Save("accepted",string.Join("\n",dates.Take(1000).Select(x=>x.line)));
+ if(!preview)Save(HistoryKey,string.Join("\n",dates.Take(1000).Select(x=>x.line)));
  DateTime start=DateTime.Today.AddDays(-6);
  DateTime cutoff=recent.Length<20?DateTime.MinValue:epoch.AddSeconds(double.Parse((string)((dynamic)recent.Last())["timestamp"])).ToLocalTime().Date;
  int[] vals=Enumerable.Range(0,7).Select(j=>dates.Where(a=>a.date==start.AddDays(j)).Select(a=>a.slug).Distinct().Count()).ToArray();
@@ -191,15 +195,16 @@ partial class Mauve {
  grid.Children.Add(new Border{Margin=new Thickness(1),CornerRadius=new CornerRadius(2),Background=ok?Color(colors[cell.Item1]):null,ToolTip=ok?dt.ToString("MMM d")+" · "+cell.Item2+" contributions":null});}}
  static bool[] busy=new bool[3];
  static async Task Refresh(int i){
- if(busy[i])return;busy[i]=true;
+ if(busy[i]||!Configured(i))return;busy[i]=true;
  try{string body=await Task.Run(()=>Fetch(i));Data(i,body);}
+ catch(InvalidDataException){Txt(new[]{"Conditions","Events","Week"}[i],i==0?"Check city name":"Update failed");}
  catch(Exception e){if(preview)Console.WriteLine(e.ToString());Txt(new[]{"Conditions","Events","Week"}[i],"Update failed · right-click to retry");}
  finally{busy[i]=false;}}
  static async Task Sync(){await Task.WhenAll(Refresh(0),Refresh(1),Refresh(2));}
  static void Setup(){
  w=(Window)System.Windows.Markup.XamlReader.Load(typeof(Mauve).Assembly.GetManifestResourceStream("Mauve.xaml"));
  Get<Button>("ClearRam").Click+=delegate{TrimMauve();};
- SetupMedia();
+ LoadProfile();SetupMedia();
  Get<Button>("Prev").Click+=delegate{Calendar(-1);};Get<Button>("Next").Click+=delegate{Calendar(1);};Get<Button>("Month").Click+=delegate{Calendar(0);};
  var input=Get<TextBox>("Input");input.TextChanged+=delegate{Get<TextBlock>("Hint").Visibility=input.Text.Length==0?Visibility.Visible:Visibility.Hidden;};
  input.KeyDown+=delegate(object sender,KeyEventArgs e){if(e.Key==Key.Enter)Add();};Get<Button>("Add").Click+=delegate{Add();};
@@ -208,10 +213,14 @@ partial class Mauve {
  string[] saved=Read("screen").Split(' ');if(saved.Length==2&&saved[0]==day.ToString("yyyyMMdd"))double.TryParse(saved[1],out active);
  Calendar(0);ListTasks(false);Stats();}
  static async void Render(){
- try{await MediaCheck();Console.WriteLine("Media check passed");await Sync();Stats();
+ try{
+ if(sample) SamplePreview();
+ else {await MediaCheck();await Sync();Stats();
+ foreach(string key in new[]{"Conditions","Events","Week"})Console.WriteLine(Get<TextBlock>(key).Text);}
+
  var root=Get<Canvas>("Root");var size=new Size(578,606);root.Measure(size);root.Arrange(new Rect(size));root.UpdateLayout();
  var img=new RenderTargetBitmap(867,909,144,144,PixelFormats.Pbgra32);img.Render(root);
- var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(img));using(var file=File.Create("Mauve-preview.png"))png.Save(file);
+ var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(img));using(var file=File.Create(sample?"Mauve-preview.png":"Mauve-local.png"))png.Save(file);
  Console.WriteLine("Preview rendered. Working set MiB: "+System.Diagnostics.Process.GetCurrentProcess().WorkingSet64/1048576);}catch(Exception e){Console.WriteLine(e);Environment.ExitCode=1;}finally{Dispatcher.CurrentDispatcher.InvokeShutdown();}}
  static List<Window> cards=new List<Window>();
  static Forms.NotifyIcon tray;
@@ -364,7 +373,7 @@ partial class Mauve {
  Application.Current.Run(w);}
  [STAThread]static void Main(string[] args){
  bool demo=typeof(Mauve).Assembly.GetName().Name.EndsWith("Demo")&&args.Length==0;
- testing=args.Contains("--test");preview=demo||args.Contains("--preview")||testing;
+ sample=args.Contains("--sample");testing=args.Contains("--test");preview=sample||demo||args.Contains("--preview")||testing;
  bool first;using(reopen=new EventWaitHandle(false,EventResetMode.AutoReset,"Local\\MauveDesktop2"+(demo?"Demo":preview?"Preview":""),out first)){
  if(!first){if(!args.Contains("--startup"))reopen.Set();return;}
  try{

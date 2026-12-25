@@ -19,11 +19,13 @@ Build on **64-bit Windows 11** with PowerShell. The build script uses the .NET F
 ```powershell
 git clone https://github.com/soumilibag/DesktopWidgets.git
 cd DesktopWidgets
+Copy-Item .env.example .env
+notepad .env
 .\build.ps1
 .\MauveDesktop.exe
 ```
 
-You can also [download the source ZIP](https://github.com/soumilibag/DesktopWidgets/archive/refs/heads/main.zip), extract it and run the last two commands from the extracted folder.
+You can also [download the source ZIP](https://github.com/soumilibag/DesktopWidgets/archive/refs/heads/main.zip), extract it and run the commands starting at `Copy-Item` from the extracted folder. Save your settings before launching Mauve.
 
 Drag a card by its background. Mauve remembers its position. Right-click a card to **Show all widgets**, **Reset layout**, **Refresh data** or **Exit Mauve**. If the desktop looks empty, launch the executable again to bring the running widgets back.
 
@@ -45,15 +47,27 @@ Drag a card by its background. Mauve remembers its position. Right-click a card 
 
 ## Make it yours
 
-The preview uses the original author's profile and sample tasks. The defaults are in the source. Edit them before building, or exit Mauve and rebuild after making changes.
+Copy [`.env.example`](.env.example) to `.env` beside the executable. Fill in the four optional values, then save. For example, a profile might look like this.
 
-| Change | Where to edit |
+```dotenv
+MAUVE_NAME=Alex
+MAUVE_GITHUB=your-github-username
+MAUVE_LEETCODE=your_leetcode_username
+MAUVE_LOCATION=Oslo, NO
+```
+
+| Variable | What to enter |
 | --- | --- |
-| Greeting | Replace `Soumili` in the clock greeting in [Mauve.cs](Mauve.cs). |
-| GitHub | Update the username in the GitHub contributions URL in [Mauve.cs](Mauve.cs) and the display name in [Mauve.xaml](Mauve.xaml). |
-| LeetCode | Update the LeetCode profile URL and both usernames in the GraphQL query in [Mauve.cs](Mauve.cs). |
-| Weather | Update latitude, longitude and the URL-encoded time zone in [Mauve.cs](Mauve.cs). Change the city name and tooltip in [Mauve.xaml](Mauve.xaml). |
-| Colours and layout | Edit the brushes, dimensions and positions in [Mauve.xaml](Mauve.xaml). Use **Reset layout** to see new default positions. |
+| `MAUVE_NAME` | The name you want in your greeting. Leave blank for a simple time-of-day greeting. |
+| `MAUVE_GITHUB` | Your public GitHub username. |
+| `MAUVE_LEETCODE` | Your public LeetCode username. Each profile has a separate local submission cache. |
+| `MAUVE_LOCATION` | A city, optionally followed by a two-letter country code. Mauve uses the first matching city from Open-Meteo and resolves its time zone automatically. |
+
+**No rebuild required.** After editing your profile, right-click a widget, choose **Exit Mauve**, then launch the app again. If you move the executable, move your `.env` with it. Windows environment variables with these names take priority over the file.
+
+Blank settings skip the corresponding online requests. The greeting stays local. Configured usernames go to their respective public services, and the location goes to Open-Meteo. You don't need passwords or API keys. Git ignores `.env`, so keep your personal values there and leave `.env.example` blank.
+
+The screenshot uses sample data. To preview your own settings, run `.\MauveDesktop.exe --preview` and open `Mauve-local.png`. Use `--sample` to regenerate the shareable preview.
 
 ### Start at sign-in
 
