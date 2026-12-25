@@ -22,6 +22,12 @@ The EXE is unsigned. Windows may show an unknown-publisher warning. The [release
 
 Drag a card by its background. Mauve remembers its position. Right-click a card to **Show all widgets**, **Reset layout**, **Refresh data** or **Exit Mauve**. If the desktop looks empty, launch the executable again to bring the running widgets back.
 
+## Four skies, one clock
+
+The clock follows your PC’s local time. Sunrise starts at **4 AM**, daylight at **9 AM**, sunset at **4 PM** and night at **7 PM**. It refreshes on the minute and checks the time again when Windows wakes up or the system clock changes.
+
+<img src="Clock-skies.png" width="598" alt="Mauve clock at sunrise, in daylight, at sunset and at night">
+
 ## On the desktop
 
 | Widget | What you can do |

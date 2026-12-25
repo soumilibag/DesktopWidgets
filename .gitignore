@@ -16,6 +16,7 @@ __pycache__/
 /wallpaper.py
 /*.png
 !/Mauve-preview.png
+!/Clock-skies.png
 !/Pocket Moon layout.png
 !/Pocket Moon XP 4K.png
 !.env.example

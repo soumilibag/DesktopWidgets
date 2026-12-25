@@ -111,12 +111,36 @@ partial class Mauve {
  stack.MouseLeftButtonDown+=delegate(object sender,MouseButtonEventArgs e){
  e.Handled=true;var menu=MemoryMenu();menu.PlacementTarget=Get<UniformGrid>("Meters");menu.Placement=PlacementMode.Bottom;menu.IsOpen=true;};}
  Get<UniformGrid>("Meters").Children.Add(stack);}
- static int minute=-1;
+ static long minute=-1;
+ static readonly DispatcherTimer clockTimer=new DispatcherTimer(DispatcherPriority.Normal);
+ static void AlignClock(){
+ clockTimer.Stop();
+ var now=DateTime.Now;
+ clockTimer.Interval=TimeSpan.FromMilliseconds(Math.Ceiling((TimeSpan.TicksPerMinute-now.Ticks%TimeSpan.TicksPerMinute)/(double)TimeSpan.TicksPerMillisecond));
+ clockTimer.Start();
+ Clock(now);}
+ static string currentSky;
+ static void PaintSky(int hour){
+ string sky=hour<4||hour>=19?"NightSky":hour<9?"DawnSky":hour<16?"DaySky":"DuskSky";
+ if(sky==currentSky)return;
+ foreach(var name in new[]{"NightSky","DawnSky","DaySky","DuskSky"})
+ Get<Canvas>(name).Visibility=name==sky?Visibility.Visible:Visibility.Collapsed;
+ Get<Rectangle>("Shade").Visibility=sky=="NightSky"?Visibility.Collapsed:Visibility.Visible;
+ string[] colors=sky=="DawnSky"?new[]{"#A56B86","#FFE5C1","#594E7E"}:
+ sky=="DaySky"?new[]{"#4888AB","#E6FAFF","#185F7B"}:
+ sky=="DuskSky"?new[]{"#994366","#FFB064","#492C60"}:
+ new[]{"#284A7A","#6B92C0","#152F55"};
+ Get<System.Windows.Shapes.Path>("Ridge").Fill=Color(colors[0]);
+ Get<System.Windows.Shapes.Path>("Peaks").Fill=Color(colors[1]);
+ Get<System.Windows.Shapes.Path>("Hills").Fill=Color(colors[2]);
+ currentSky=sky;}
  static void Clock(DateTime now){
- if(minute==now.Hour*60+now.Minute)return;
- minute=now.Hour*60+now.Minute;
+ long stamp=now.Ticks/TimeSpan.TicksPerMinute;
+ if(minute==stamp)return;
+ minute=stamp;
+ PaintSky(now.Hour);
  Txt("Date",now.ToString("dddd, d MMMM"));
- Txt("Greeting",(now.Hour<5?"Late night":now.Hour<12?"Good morning":now.Hour<17?"Good afternoon":"Good evening")+(displayName.Length==0?"":", "+displayName));
+ Txt("Greeting",(now.Hour<4?"Late night":now.Hour<12?"Good morning":now.Hour<17?"Good afternoon":"Good evening")+(displayName.Length==0?"":", "+displayName));
  Txt("Time",now.ToString("h:mm",CultureInfo.InvariantCulture));Txt("Am",now.ToString("tt",CultureInfo.InvariantCulture));}
  static void Stats(){
  if((DateTime.UtcNow-trimmed).TotalSeconds>=30&&!Get<Button>("ClearRam").IsEnabled){Get<Button>("ClearRam").IsEnabled=true;Txt("RamResult","Mauve only");}
@@ -212,6 +236,22 @@ partial class Mauve {
  if(preview)tasks=new List<string>{"0Practice a graph problem","0Review pull requests","1Plan the week"};
  string[] saved=Read("screen").Split(' ');if(saved.Length==2&&saved[0]==day.ToString("yyyyMMdd"))double.TryParse(saved[1],out active);
  Calendar(0);ListTasks(false);Stats();}
+ static void PreviewSkies(){
+ var root=Get<Canvas>("Root");
+ var size=new Size(578,606);
+ var sheet=new DrawingVisual();
+ using(var dc=sheet.RenderOpen()){
+ dc.DrawRectangle(Color("#060C18"),null,new Rect(0,0,598,422));
+ int index=0;
+ foreach(int hour in new[]{4,9,16,19}){
+ Clock(DateTime.Today.AddHours(hour));
+ root.Measure(size);root.Arrange(new Rect(size));root.UpdateLayout();
+ var card=new RenderTargetBitmap(568,392,192,192,PixelFormats.Pbgra32);
+ card.Render(Get<Border>("Clock"));
+ dc.DrawImage(card,new Rect(10+294*(index%2),10+206*(index/2),284,196));index++;}}
+ var result=new RenderTargetBitmap(1196,844,192,192,PixelFormats.Pbgra32);result.Render(sheet);
+ var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(result));
+ using(var file=File.Create("Clock-skies.png"))png.Save(file);}
  static async void Render(){
  try{
  if(sample) SamplePreview();
@@ -299,10 +339,22 @@ partial class Mauve {
  menu.Items.Add(settings);menu.Items.Add(show);menu.Items.Add(reset);menu.Items.Add(refresh);menu.Items.Add(quit);
  card.ContextMenu=menu;cards.Add(card);}
  Layout(false);foreach(var card in cards)card.Show();}
+ static void TestClock(){
+ int[] hours={4,9,16,19,24};
+ string[] scenes={"NightSky","DawnSky","DaySky","DuskSky","NightSky","NightSky"};
+ for(int i=0;i<hours.Length;i++){
+ var cutoff=DateTime.Today.AddHours(hours[i]);
+ foreach(var t in new[]{cutoff.AddTicks(-1),cutoff}){
+ Clock(t);
+ if(currentSky!=scenes[t==cutoff?i+1:i]||Get<Canvas>(currentSky).Visibility!=Visibility.Visible||
+ Get<TextBlock>("Time").Text!=t.ToString("h:mm",CultureInfo.InvariantCulture))
+ throw new Exception("Clock boundary failed at "+t.ToString("O"));}}
+ Clock(DateTime.Now);Console.WriteLine("Clock boundaries and midnight passed.");}
  static void Run(){
  CreateCards();
  if(testing){
  try{
+ TestClock();
  if(FirstRun())EditProfile();
  var inp=Get<TextBox>("Input");inp.Text="Test";Get<Button>("Add").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
  if(tasks[0]!="0Test"||Window.GetWindow(inp)!=cards[3])throw new Exception("Task binding");
@@ -338,6 +390,11 @@ partial class Mauve {
  if(FirstRun())EditProfile();
  Application.Current.Run();}
  static void SystemEventsSetup(){
+ clockTimer.Tick+=delegate{AlignClock();};
+ AlignClock();
+ Microsoft.Win32.SystemEvents.TimeChanged+=delegate{w.Dispatcher.BeginInvoke(new Action(AlignClock));};
+ Microsoft.Win32.SystemEvents.PowerModeChanged+=delegate(object sender,Microsoft.Win32.PowerModeChangedEventArgs e){
+ if(e.Mode==Microsoft.Win32.PowerModes.Resume)w.Dispatcher.BeginInvoke(new Action(AlignClock));};
  Microsoft.Win32.SystemEvents.SessionSwitch+=delegate(object sender,Microsoft.Win32.SessionSwitchEventArgs e){
  if(e.Reason==Microsoft.Win32.SessionSwitchReason.SessionUnlock)w.Dispatcher.BeginInvoke(new Action(Reveal));};
  Microsoft.Win32.SystemEvents.DisplaySettingsChanged+=delegate{w.Dispatcher.BeginInvoke(new Action(()=>Layout(false)));};
@@ -377,7 +434,7 @@ partial class Mauve {
  Application.Current.Run(w);}
  [STAThread]static void Main(string[] args){
  bool demo=typeof(Mauve).Assembly.GetName().Name.EndsWith("Demo")&&args.Length==0;
- sample=args.Contains("--sample");testing=args.Contains("--test");preview=sample||demo||args.Contains("--preview")||testing;
+ sample=args.Contains("--sample")||args.Contains("--skies");testing=args.Contains("--test");preview=sample||demo||args.Contains("--preview")||testing;
  bool first;using(reopen=new EventWaitHandle(false,EventResetMode.AutoReset,"Local\\MauveDesktop2"+(demo?"Demo":preview?"Preview":""),out first)){
  if(!first){if(!args.Contains("--startup"))reopen.Set();return;}
  try{
@@ -387,6 +444,7 @@ partial class Mauve {
  ServicePointManager.SecurityProtocol=SecurityProtocolType.Tls12;
  new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
  Setup();
+ if(args.Contains("--skies")){PreviewSkies();return;}
  if(demo){Demo();return;}
  if(preview&&!testing){Dispatcher.CurrentDispatcher.BeginInvoke(new Action(Render));Dispatcher.Run();return;}
  Run();

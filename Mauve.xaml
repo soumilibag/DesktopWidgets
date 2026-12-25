@@ -9,6 +9,7 @@
 <Canvas Name="Root" Width="578" Height="606">
 <Border Name="Clock" Style="{StaticResource card}" Height="196" Padding="0" BorderBrush="#486085"><Grid>
 <Canvas Clip="M17 0 H265 Q282 0 282 17 V177 Q282 194 265 194 H17 Q0 194 0 177 V17 Q0 0 17 0Z">
+<Canvas Name="NightSky">
 <Rectangle Width="282" Height="145"><Rectangle.Fill><LinearGradientBrush StartPoint=".35,0" EndPoint=".55,.9"><GradientStop Color="#070E28" Offset="0"/><GradientStop Color="#142957" Offset=".47"/><GradientStop Color="#3965A1" Offset=".78"/><GradientStop Color="#91C5E8" Offset="1"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
 <Ellipse Canvas.Left="139" Canvas.Top="-26" Width="170" Height="170"><Ellipse.Fill><RadialGradientBrush><GradientStop Color="#80569DEF" Offset="0"/><GradientStop Color="#00569DEF" Offset="1"/></RadialGradientBrush></Ellipse.Fill></Ellipse>
 <Ellipse Canvas.Left="29" Canvas.Top="129" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.41"/>
@@ -64,9 +65,42 @@
 
 <Path Canvas.Top="-15" Fill="#FFF6DD" Data="M230 33 A26 26 0 1 0 250 70 A25 25 0 0 1 230 33Z"/>
 <Path Fill="#E8F4FF" Data="M181 25 l1 5 4 1 -4 1 -1 5 -1 -5 -4 -1 4 -1Z M252 70 l1 4 3 1 -3 1 -1 4 -1 -4 -3 -1 3 -1Z M196 66 l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1Z"/>
-<Canvas Canvas.Top="-39"><Path Fill="#284A7A" Data="M0 151 L33 135 53 144 89 135 123 149 159 123 172 128 204 106 219 119 227 115 254 134 282 119 V194 H0Z"/>
-<Path Fill="#6B92C0" Data="M159 123 L172 128 204 106 219 119 206 113 210 120 200 114 187 126 190 119 172 132Z"/>
-<Path Fill="#152F55" Data="M0 127 L21 135 40 131 70 149 106 160 143 151 154 154 188 137 206 144 244 124 252 127 282 111 V194 H0Z"/>
+</Canvas>
+<Canvas Name="DawnSky" Visibility="Collapsed">
+<Rectangle Width="282" Height="145"><Rectangle.Fill><LinearGradientBrush StartPoint=".5,0" EndPoint=".5,.75">
+<GradientStop Offset="0" Color="#354C90"/><GradientStop Offset=".43" Color="#C687A1"/><GradientStop Offset=".74" Color="#FFC089"/><GradientStop Offset="1" Color="#FFF2B3"/>
+</LinearGradientBrush></Rectangle.Fill></Rectangle>
+<Path Fill="#88FFCFBA" Data="M130 42 Q145 36 163 38 Q176 33 197 40 L218 42Z M238 27 Q254 18 270 23 L282 21 V27Z"/>
+<Ellipse Canvas.Left="172" Canvas.Top="27" Width="100" Height="100" Fill="#35FFDF81"/>
+<Ellipse Canvas.Left="188" Canvas.Top="43" Width="68" Height="68" Fill="#60FFDF81"/>
+<Ellipse Canvas.Left="200" Canvas.Top="55" Width="44" Height="44" Fill="#FFFAC7"/>
+<Path Fill="#CAFFE6B7" Data="M128 67 Q160 61 180 64 L213 67Z M236 60 L282 54 V60Z"/>
+<Path Stroke="#563F63" StrokeThickness="1.4" Data="M163 31 q4 -1 6 3 q1 -4 6 -5 M178 22 q3 0 5 2 q1 -3 4 -3"/>
+</Canvas>
+<Canvas Name="DaySky" Visibility="Collapsed">
+<Rectangle Width="282" Height="145"><Rectangle.Fill><LinearGradientBrush StartPoint=".5,0" EndPoint=".5,.83">
+<GradientStop Offset="0" Color="#1678C9"/><GradientStop Offset=".55" Color="#65CCF2"/><GradientStop Offset="1" Color="#DFFBFF"/>
+</LinearGradientBrush></Rectangle.Fill></Rectangle>
+<Ellipse Canvas.Left="187" Canvas.Top="1" Width="78" Height="78" Fill="#38FFF2AB"/>
+<Ellipse Canvas.Left="196" Canvas.Top="10" Width="60" Height="60" Fill="#55FFF1A9"/>
+<Ellipse Canvas.Left="203" Canvas.Top="17" Width="46" Height="46" Fill="#FFF1A0"/>
+<Path Fill="#D9FFFFFF" Data="M119 48 Q130 41 141 42 C143 28 167 26 172 41 Q185 38 191 48Z M224 61 Q234 53 244 55 C250 40 267 41 272 51 Q277 49 282 52 V61Z"/>
+<Path Fill="#82FFFFFF" Data="M136 55 H177 L171 57H140Z M250 68H282 V70 H242Z"/>
+</Canvas>
+<Canvas Name="DuskSky" Visibility="Collapsed">
+<Rectangle Width="282" Height="145"><Rectangle.Fill><LinearGradientBrush StartPoint=".4,0" EndPoint=".55,.72">
+<GradientStop Offset="0" Color="#432B78"/><GradientStop Offset=".38" Color="#B34675"/><GradientStop Offset=".69" Color="#FD714C"/><GradientStop Offset="1" Color="#FFD77C"/>
+</LinearGradientBrush></Rectangle.Fill></Rectangle>
+<Ellipse Canvas.Left="169" Canvas.Top="17" Width="134" Height="134" Fill="#23FFAB48"/>
+<Ellipse Canvas.Left="192" Canvas.Top="40" Width="88" Height="88" Fill="#45FFB337"/>
+<Ellipse Canvas.Left="208" Canvas.Top="56" Width="56" Height="56" Fill="#FFE480"/>
+<Path Fill="#BD753960" Data="M145 47 Q159 38 175 40 Q188 34 199 42 L226 47Z M234 35 Q249 29 258 31 Q271 22 282 25 V35Z"/>
+<Path Fill="#DDFE874E" Data="M175 64 L227 66 H175Z M245 71 L282 68 V72Z M227 78 L282 76 V79Z"/>
+<Path Stroke="#522C52" StrokeThickness="1.5" Data="M191 58 q5 -2 7 2 q2 -5 7 -5 M204 49 q3 -1 5 2 q2 -4 5 -4"/>
+</Canvas>
+<Canvas Canvas.Top="-39"><Path Name="Ridge" Fill="#284A7A" Data="M0 151 L33 135 53 144 89 135 123 149 159 123 172 128 204 106 219 119 227 115 254 134 282 119 V194 H0Z"/>
+<Path Name="Peaks" Fill="#6B92C0" Data="M159 123 L172 128 204 106 219 119 206 113 210 120 200 114 187 126 190 119 172 132Z"/>
+<Path Name="Hills" Fill="#152F55" Data="M0 127 L21 135 40 131 70 149 106 160 143 151 154 154 188 137 206 144 244 124 252 127 282 111 V194 H0Z"/>
 <Path Fill="#081831" Data="M0 145 Q57 154 86 171 T175 174 Q229 159 282 139 V194 H0Z"/>
 <Path Canvas.Left="3" Canvas.Top="118" Fill="#081831" Data="M0 0 L-5.040000000000001 16.2 -2.16 14.76 -7.2 26.64 -3.2399999999999998 24.839999999999996 -8.64 36 8.64 36 3.2399999999999998 24.839999999999996 7.2 26.64 2.16 14.76 5.040000000000001 16.2Z"/>
 <Path Canvas.Left="17" Canvas.Top="131" Fill="#081831" Data="M0 0 L-3.5000000000000004 11.25 -1.5 10.25 -5.0 18.5 -2.25 17.25 -6.0 25 6.0 25 2.25 17.25 5.0 18.5 1.5 10.25 3.5000000000000004 11.25Z"/>
@@ -81,7 +115,11 @@
 <Path Canvas.Left="269" Canvas.Top="112" Fill="#081831" Data="M0 0 L-5.32 17.1 -2.28 15.579999999999998 -7.6000000000000005 28.12 -3.42 26.22 -9.12 38 9.12 38 3.42 26.22 7.6000000000000005 28.12 2.28 15.579999999999998 5.32 17.1Z"/>
 <Path Canvas.Left="278" Canvas.Top="95" Fill="#081831" Data="M0 0 L-7.420000000000001 23.85 -3.1799999999999997 21.73 -10.600000000000001 39.22 -4.77 36.57 -12.719999999999999 53 12.719999999999999 53 4.77 36.57 10.600000000000001 39.22 3.1799999999999997 21.73 7.420000000000001 23.85Z"/>
 
-</Canvas></Canvas>
+</Canvas>
+<Rectangle Name="Shade" Width="207" Height="140" Visibility="Collapsed"><Rectangle.Fill>
+<LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Offset="0" Color="#C0081831"/><GradientStop Offset=".55" Color="#94081831"/><GradientStop Offset="1" Color="#00081831"/></LinearGradientBrush>
+</Rectangle.Fill></Rectangle>
+</Canvas>
 <StackPanel Margin="16,12,0,0"><TextBlock Name="Greeting" Width="181" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis" FontSize="14" FontWeight="SemiBold" Foreground="#E0EFFF"/>
 <StackPanel Orientation="Horizontal"><TextBlock Name="Time" FontFamily="Georgia" FontSize="40"/><TextBlock Name="Am" VerticalAlignment="Bottom" Margin="5,0,0,7" FontSize="13"/></StackPanel>
 <TextBlock Name="Date" FontSize="12" Foreground="#E5F0FF"/></StackPanel>

@@ -7,7 +7,7 @@ using System.Windows.Controls;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
 [assembly: System.Reflection.AssemblyProduct("Mauve Desktop Widgets")]
 [assembly: System.Reflection.AssemblyTitle("Mauve")]
 
