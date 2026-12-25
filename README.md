@@ -4,7 +4,7 @@
 
 **Nine draggable widgets for Windows 11, with a little pixel art after dark.**
 
-[Quick start](#quick-start) · [Make it yours](#make-it-yours) · [4K wallpaper](Pocket%20Moon%20XP%204K.png)
+**[Download Mauve for Windows 11](https://github.com/soumilibag/DesktopWidgets/releases/latest/download/MauveDesktop.exe)** · [Release notes](https://github.com/soumilibag/DesktopWidgets/releases/latest) · [Make it yours](#make-it-yours) · [4K wallpaper](Pocket%20Moon%20XP%204K.png)
 
 ![Mauve desktop with a moonlit clock, Spotify controls, calendar, system rings, to-do list, weather, network, screen time, GitHub and LeetCode alongside a pixel-art handheld](Pocket%20Moon%20layout.png)
 
@@ -14,18 +14,11 @@ Mauve brings music controls, coding activity and everyday tools to your Windows 
 
 ## Quick start
 
-Build on **64-bit Windows 11** with PowerShell. The build script uses the .NET Framework compiler, WPF and Windows Runtime metadata installed on Windows. Spotify is optional.
+1. [Download **MauveDesktop.exe**](https://github.com/soumilibag/DesktopWidgets/releases/latest/download/MauveDesktop.exe) and keep it in a folder where you want it to stay. The single file runs on 64-bit Windows 11 without an installer or build tools.
+2. Double-click the EXE. Enter your display name, GitHub username, LeetCode username and city, then choose **Save profile**. Every field is optional. Spotify is optional too.
+3. Right-click any widget and select **Profile settings** to make changes later.
 
-```powershell
-git clone https://github.com/soumilibag/DesktopWidgets.git
-cd DesktopWidgets
-Copy-Item .env.example .env
-notepad .env
-.\build.ps1
-.\MauveDesktop.exe
-```
-
-You can also [download the source ZIP](https://github.com/soumilibag/DesktopWidgets/archive/refs/heads/main.zip), extract it and run the commands starting at `Copy-Item` from the extracted folder. Save your settings before launching Mauve.
+The EXE is unsigned. Windows may show an unknown-publisher warning. The [release page](https://github.com/soumilibag/DesktopWidgets/releases/latest) includes a SHA-256 checksum for the download.
 
 Drag a card by its background. Mauve remembers its position. Right-click a card to **Show all widgets**, **Reset layout**, **Refresh data** or **Exit Mauve**. If the desktop looks empty, launch the executable again to bring the running widgets back.
 
@@ -47,7 +40,13 @@ Drag a card by its background. Mauve remembers its position. Right-click a card 
 
 ## Make it yours
 
-Copy [`.env.example`](.env.example) to `.env` beside the executable. Fill in the four optional values, then save. For example, a profile might look like this.
+The setup form saves your settings in `%LOCALAPPDATA%\MauveWidgets\profile.env`. You can move or replace the EXE without losing them. To update, exit Mauve from a widget's right-click menu and replace the old executable.
+
+### Optional environment settings
+
+For manual configuration, copy [`.env.example`](.env.example) to `.env` beside the executable. This file replaces the saved profile and skips the setup form. You can also set individual Windows environment variables. These take priority over either file and appear read-only in the form.
+
+Example configuration
 
 ```dotenv
 MAUVE_NAME=Alex
@@ -63,7 +62,7 @@ MAUVE_LOCATION=Oslo, NO
 | `MAUVE_LEETCODE` | Your public LeetCode username. Each profile has a separate local submission cache. |
 | `MAUVE_LOCATION` | A city, optionally followed by a two-letter country code. Mauve uses the first matching city from Open-Meteo and resolves its time zone automatically. |
 
-**No rebuild required.** After editing your profile, right-click a widget, choose **Exit Mauve**, then launch the app again. If you move the executable, move your `.env` with it. Windows environment variables with these names take priority over the file.
+After editing an environment variable or file, right-click a widget, choose **Exit Mauve**, then launch the app again. If you move the executable, move your `.env` with it.
 
 Blank settings skip the corresponding online requests. The greeting stays local. Configured usernames go to their respective public services, and the location goes to Open-Meteo. You don't need passwords or API keys. Git ignores `.env`, so keep your personal values there and leave `.env.example` blank.
 
@@ -78,6 +77,17 @@ Press **Win + R**, enter `shell:startup` and put a shortcut to `MauveDesktop.exe
 [Download the 3840 × 2160 wallpaper](Pocket%20Moon%20XP%204K.png) and set it as your desktop background. The artwork leaves room for widgets on the left and shortcuts on the right.
 
 To redraw the pixel art, run `python -m pip install Pillow` and then `python pocket_moon.py` from the project folder. Python is only needed to regenerate the artwork.
+
+## Build from source
+
+Developers can build on 64-bit Windows 11 with PowerShell using the .NET Framework compiler, WPF and Windows Runtime metadata installed on Windows.
+
+```powershell
+git clone https://github.com/soumilibag/DesktopWidgets.git
+cd DesktopWidgets
+.\build.ps1
+.\MauveDesktop.exe
+```
 
 ## Data and troubleshooting
 

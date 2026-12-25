@@ -295,13 +295,15 @@ partial class Mauve {
  var reset=new MenuItem{Header="Reset layout"};reset.Click+=delegate{Reset();};
  var refresh=new MenuItem{Header="Refresh data"};refresh.Click+=async delegate{await Sync();};
  var quit=new MenuItem{Header="Exit Mauve"};quit.Click+=delegate{Exit();};
- menu.Items.Add(show);menu.Items.Add(reset);menu.Items.Add(refresh);menu.Items.Add(quit);
+ var settings=new MenuItem{Header="Profile settings"};settings.Click+=delegate{EditProfile();};
+ menu.Items.Add(settings);menu.Items.Add(show);menu.Items.Add(reset);menu.Items.Add(refresh);menu.Items.Add(quit);
  card.ContextMenu=menu;cards.Add(card);}
  Layout(false);foreach(var card in cards)card.Show();}
  static void Run(){
  CreateCards();
  if(testing){
  try{
+ if(FirstRun())EditProfile();
  var inp=Get<TextBox>("Input");inp.Text="Test";Get<Button>("Add").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
  if(tasks[0]!="0Test"||Window.GetWindow(inp)!=cards[3])throw new Exception("Task binding");
  Get<Button>("Next").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -316,6 +318,7 @@ partial class Mauve {
  Stats();Console.WriteLine("RAM controls, inline player, nine independent windows, task and calendar bindings, and saved positions passed.");}
  finally{exiting=true;foreach(var c in cards)c.Close();}return;}
  var menu=new Forms.ContextMenuStrip();
+ menu.Items.Add("Profile settings",null,delegate{EditProfile();});
  menu.Items.Add("Show widgets",null,delegate{Reveal();});
  menu.Items.Add("Reset layout",null,delegate{Reset();});
  menu.Items.Add("Refresh data",null,async delegate{await Sync();});
@@ -332,6 +335,7 @@ partial class Mauve {
  else if(tick%3==1)await MediaCheck();};
  SystemEventsSetup();
  Stack(true);timer.Start();
+ if(FirstRun())EditProfile();
  Application.Current.Run();}
  static void SystemEventsSetup(){
  Microsoft.Win32.SystemEvents.SessionSwitch+=delegate(object sender,Microsoft.Win32.SessionSwitchEventArgs e){

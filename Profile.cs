@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Net;
 using System.Collections.Generic;
@@ -11,7 +11,7 @@ partial class Mauve {
     static string HistoryKey { get { return "accepted-" + leetcodeUser.ToLowerInvariant(); } }
 
     static void LoadProfile() {
-        var file = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ".env");
+        var file = File.Exists(ExternalProfile) ? ExternalProfile : LocalProfile;
         var values = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
         if (File.Exists(file)) {
             foreach (var line in File.ReadAllLines(file)) {
