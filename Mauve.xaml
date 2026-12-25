@@ -1,0 +1,125 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="Transparent" Foreground="White" FontFamily="Segoe UI">
+<Window.Resources>
+<LinearGradientBrush x:Key="glass" StartPoint="0,0" EndPoint=".48,1">
+<GradientStop Color="#FA44454C" Offset="0"/><GradientStop Color="#FA292A31" Offset=".29"/><GradientStop Color="#FA303137" Offset=".36"/><GradientStop Color="#FA1C1D22" Offset=".53"/><GradientStop Color="#FA101116" Offset="1"/>
+</LinearGradientBrush>
+<Style TargetType="Border" x:Key="card"><Setter Property="Background" Value="{StaticResource glass}"/><Setter Property="BorderBrush" Value="#66676D"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="18"/><Setter Property="Padding" Value="14,10"/><Setter Property="Width" Value="284"/><Setter Property="TextElement.Foreground" Value="#F5F6F8"/></Style>
+<Style TargetType="Button"><Setter Property="Cursor" Value="Hand"/><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#E0E2E7"/><Setter Property="Padding" Value="5,0"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".6"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+</Window.Resources>
+<Canvas Name="Root" Width="578" Height="606">
+<Border Name="Clock" Style="{StaticResource card}" Height="196" Padding="0" BorderBrush="#486085"><Grid>
+<Canvas Clip="M17 0 H265 Q282 0 282 17 V177 Q282 194 265 194 H17 Q0 194 0 177 V17 Q0 0 17 0Z">
+<Rectangle Width="282" Height="145"><Rectangle.Fill><LinearGradientBrush StartPoint=".35,0" EndPoint=".55,.9"><GradientStop Color="#070E28" Offset="0"/><GradientStop Color="#142957" Offset=".47"/><GradientStop Color="#3965A1" Offset=".78"/><GradientStop Color="#91C5E8" Offset="1"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
+<Ellipse Canvas.Left="139" Canvas.Top="-26" Width="170" Height="170"><Ellipse.Fill><RadialGradientBrush><GradientStop Color="#80569DEF" Offset="0"/><GradientStop Color="#00569DEF" Offset="1"/></RadialGradientBrush></Ellipse.Fill></Ellipse>
+<Ellipse Canvas.Left="29" Canvas.Top="129" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.41"/>
+<Ellipse Canvas.Left="214" Canvas.Top="17" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.61"/>
+<Ellipse Canvas.Left="113" Canvas.Top="11" Width="2" Height="2" Fill="#DCEAFF" Opacity="0.77"/>
+<Ellipse Canvas.Left="280" Canvas.Top="16" Width="2" Height="2" Fill="#DCEAFF" Opacity="0.66"/>
+<Ellipse Canvas.Left="272" Canvas.Top="109" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.51"/>
+<Ellipse Canvas.Left="238" Canvas.Top="116" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.64"/>
+<Ellipse Canvas.Left="153" Canvas.Top="126" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.66"/>
+<Ellipse Canvas.Left="229" Canvas.Top="73" Width="2" Height="2" Fill="#DCEAFF" Opacity="0.81"/>
+<Ellipse Canvas.Left="214" Canvas.Top="42" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.37"/>
+<Ellipse Canvas.Left="77" Canvas.Top="125" Width="1.5" Height="1.5" Fill="#DCEAFF" Opacity="0.66"/>
+<Ellipse Canvas.Left="254" Canvas.Top="116" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.46"/>
+<Ellipse Canvas.Left="228" Canvas.Top="72" Width="1.5" Height="1.5" Fill="#DCEAFF" Opacity="0.48"/>
+<Ellipse Canvas.Left="177" Canvas.Top="5" Width="1.5" Height="1.5" Fill="#DCEAFF" Opacity="0.80"/>
+<Ellipse Canvas.Left="181" Canvas.Top="43" Width="2" Height="2" Fill="#DCEAFF" Opacity="0.63"/>
+<Ellipse Canvas.Left="59" Canvas.Top="126" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.67"/>
+<Ellipse Canvas.Left="254" Canvas.Top="20" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.79"/>
+<Ellipse Canvas.Left="229" Canvas.Top="102" Width="2" Height="2" Fill="#DCEAFF" Opacity="0.89"/>
+<Ellipse Canvas.Left="281" Canvas.Top="71" Width="1.5" Height="1.5" Fill="#DCEAFF" Opacity="0.59"/>
+<Ellipse Canvas.Left="183" Canvas.Top="97" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.70"/>
+<Ellipse Canvas.Left="6" Canvas.Top="124" Width="2" Height="2" Fill="#DCEAFF" Opacity="0.63"/>
+<Ellipse Canvas.Left="273" Canvas.Top="94" Width="2" Height="2" Fill="#DCEAFF" Opacity="0.63"/>
+<Ellipse Canvas.Left="27" Canvas.Top="116" Width="2" Height="2" Fill="#DCEAFF" Opacity="0.75"/>
+<Ellipse Canvas.Left="200" Canvas.Top="101" Width="1.5" Height="1.5" Fill="#DCEAFF" Opacity="0.59"/>
+<Ellipse Canvas.Left="201" Canvas.Top="26" Width="1.5" Height="1.5" Fill="#DCEAFF" Opacity="0.65"/>
+<Ellipse Canvas.Left="205" Canvas.Top="15" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.61"/>
+<Ellipse Canvas.Left="192" Canvas.Top="38" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.91"/>
+<Ellipse Canvas.Left="177" Canvas.Top="93" Width="1.5" Height="1.5" Fill="#DCEAFF" Opacity="0.75"/>
+<Ellipse Canvas.Left="238" Canvas.Top="122" Width="1.5" Height="1.5" Fill="#DCEAFF" Opacity="0.87"/>
+<Ellipse Canvas.Left="245" Canvas.Top="41" Width="2" Height="2" Fill="#DCEAFF" Opacity="0.91"/>
+<Ellipse Canvas.Left="185" Canvas.Top="37" Width="2" Height="2" Fill="#DCEAFF" Opacity="0.47"/>
+<Ellipse Canvas.Left="133" Canvas.Top="132" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.66"/>
+<Ellipse Canvas.Left="272" Canvas.Top="128" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.91"/>
+<Ellipse Canvas.Left="205" Canvas.Top="58" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.85"/>
+<Ellipse Canvas.Left="265" Canvas.Top="126" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.39"/>
+<Ellipse Canvas.Left="14" Canvas.Top="7" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.38"/>
+<Ellipse Canvas.Left="241" Canvas.Top="66" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.59"/>
+<Ellipse Canvas.Left="176" Canvas.Top="114" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.35"/>
+<Ellipse Canvas.Left="186" Canvas.Top="20" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.46"/>
+<Ellipse Canvas.Left="247" Canvas.Top="0" Width="1.5" Height="1.5" Fill="#DCEAFF" Opacity="0.35"/>
+<Ellipse Canvas.Left="176" Canvas.Top="21" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.74"/>
+<Ellipse Canvas.Left="198" Canvas.Top="51" Width="1.5" Height="1.5" Fill="#DCEAFF" Opacity="0.81"/>
+<Ellipse Canvas.Left="205" Canvas.Top="21" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.88"/>
+<Ellipse Canvas.Left="77" Canvas.Top="119" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.40"/>
+<Ellipse Canvas.Left="242" Canvas.Top="89" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.77"/>
+<Ellipse Canvas.Left="280" Canvas.Top="33" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.73"/>
+<Ellipse Canvas.Left="108" Canvas.Top="7" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.39"/>
+<Ellipse Canvas.Left="278" Canvas.Top="107" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.87"/>
+<Ellipse Canvas.Left="264" Canvas.Top="107" Width="2" Height="2" Fill="#DCEAFF" Opacity="0.93"/>
+<Ellipse Canvas.Left="261" Canvas.Top="4" Width="1.5" Height="1.5" Fill="#DCEAFF" Opacity="0.44"/>
+<Ellipse Canvas.Left="93" Canvas.Top="1" Width="1" Height="1" Fill="#DCEAFF" Opacity="0.92"/>
+
+<Path Canvas.Top="-15" Fill="#FFF6DD" Data="M230 33 A26 26 0 1 0 250 70 A25 25 0 0 1 230 33Z"/>
+<Path Fill="#E8F4FF" Data="M181 25 l1 5 4 1 -4 1 -1 5 -1 -5 -4 -1 4 -1Z M252 70 l1 4 3 1 -3 1 -1 4 -1 -4 -3 -1 3 -1Z M196 66 l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1Z"/>
+<Canvas Canvas.Top="-39"><Path Fill="#284A7A" Data="M0 151 L33 135 53 144 89 135 123 149 159 123 172 128 204 106 219 119 227 115 254 134 282 119 V194 H0Z"/>
+<Path Fill="#6B92C0" Data="M159 123 L172 128 204 106 219 119 206 113 210 120 200 114 187 126 190 119 172 132Z"/>
+<Path Fill="#152F55" Data="M0 127 L21 135 40 131 70 149 106 160 143 151 154 154 188 137 206 144 244 124 252 127 282 111 V194 H0Z"/>
+<Path Fill="#081831" Data="M0 145 Q57 154 86 171 T175 174 Q229 159 282 139 V194 H0Z"/>
+<Path Canvas.Left="3" Canvas.Top="118" Fill="#081831" Data="M0 0 L-5.040000000000001 16.2 -2.16 14.76 -7.2 26.64 -3.2399999999999998 24.839999999999996 -8.64 36 8.64 36 3.2399999999999998 24.839999999999996 7.2 26.64 2.16 14.76 5.040000000000001 16.2Z"/>
+<Path Canvas.Left="17" Canvas.Top="131" Fill="#081831" Data="M0 0 L-3.5000000000000004 11.25 -1.5 10.25 -5.0 18.5 -2.25 17.25 -6.0 25 6.0 25 2.25 17.25 5.0 18.5 1.5 10.25 3.5000000000000004 11.25Z"/>
+<Path Canvas.Left="27" Canvas.Top="124" Fill="#081831" Data="M0 0 L-4.760000000000001 15.3 -2.04 13.94 -6.800000000000001 25.16 -3.06 23.459999999999997 -8.16 34 8.16 34 3.06 23.459999999999997 6.800000000000001 25.16 2.04 13.94 4.760000000000001 15.3Z"/>
+<Path Canvas.Left="37" Canvas.Top="141" Fill="#081831" Data="M0 0 L-2.8000000000000003 9.0 -1.2 8.2 -4.0 14.8 -1.7999999999999998 13.799999999999999 -4.8 20 4.8 20 1.7999999999999998 13.799999999999999 4.0 14.8 1.2 8.2 2.8000000000000003 9.0Z"/>
+<Path Canvas.Left="50" Canvas.Top="143" Fill="#081831" Data="M0 0 L-3.08 9.9 -1.3199999999999998 9.02 -4.4 16.28 -1.98 15.18 -5.279999999999999 22 5.279999999999999 22 1.98 15.18 4.4 16.28 1.3199999999999998 9.02 3.08 9.9Z"/>
+<Path Canvas.Left="64" Canvas.Top="155" Fill="#081831" Data="M0 0 L-2.24 7.2 -0.96 6.56 -3.2 11.84 -1.44 11.04 -3.84 16 3.84 16 1.44 11.04 3.2 11.84 0.96 6.56 2.24 7.2Z"/>
+<Path Canvas.Left="216" Canvas.Top="144" Fill="#081831" Data="M0 0 L-3.08 9.9 -1.3199999999999998 9.02 -4.4 16.28 -1.98 15.18 -5.279999999999999 22 5.279999999999999 22 1.98 15.18 4.4 16.28 1.3199999999999998 9.02 3.08 9.9Z"/>
+<Path Canvas.Left="230" Canvas.Top="129" Fill="#081831" Data="M0 0 L-4.760000000000001 15.3 -2.04 13.94 -6.800000000000001 25.16 -3.06 23.459999999999997 -8.16 34 8.16 34 3.06 23.459999999999997 6.800000000000001 25.16 2.04 13.94 4.760000000000001 15.3Z"/>
+<Path Canvas.Left="240" Canvas.Top="133" Fill="#081831" Data="M0 0 L-3.7800000000000002 12.15 -1.6199999999999999 11.069999999999999 -5.4 19.98 -2.4299999999999997 18.63 -6.4799999999999995 27 6.4799999999999995 27 2.4299999999999997 18.63 5.4 19.98 1.6199999999999999 11.069999999999999 3.7800000000000002 12.15Z"/>
+<Path Canvas.Left="256" Canvas.Top="111" Fill="#081831" Data="M0 0 L-6.44 20.7 -2.76 18.86 -9.200000000000001 34.04 -4.14 31.74 -11.04 46 11.04 46 4.14 31.74 9.200000000000001 34.04 2.76 18.86 6.44 20.7Z"/>
+<Path Canvas.Left="269" Canvas.Top="112" Fill="#081831" Data="M0 0 L-5.32 17.1 -2.28 15.579999999999998 -7.6000000000000005 28.12 -3.42 26.22 -9.12 38 9.12 38 3.42 26.22 7.6000000000000005 28.12 2.28 15.579999999999998 5.32 17.1Z"/>
+<Path Canvas.Left="278" Canvas.Top="95" Fill="#081831" Data="M0 0 L-7.420000000000001 23.85 -3.1799999999999997 21.73 -10.600000000000001 39.22 -4.77 36.57 -12.719999999999999 53 12.719999999999999 53 4.77 36.57 10.600000000000001 39.22 3.1799999999999997 21.73 7.420000000000001 23.85Z"/>
+
+</Canvas></Canvas>
+<StackPanel Margin="16,12,0,0"><TextBlock Name="Greeting" FontSize="14" FontWeight="SemiBold" Foreground="#E0EFFF"/>
+<StackPanel Orientation="Horizontal"><TextBlock Name="Time" FontFamily="Georgia" FontSize="40"/><TextBlock Name="Am" VerticalAlignment="Bottom" Margin="5,0,0,7" FontSize="13"/></StackPanel>
+<TextBlock Name="Date" FontSize="12" Foreground="#E5F0FF"/></StackPanel>
+<Border Height="56" VerticalAlignment="Bottom" Background="#09172D" CornerRadius="0,0,17,17" BorderBrush="#3B5271" BorderThickness="0,1,0,0" Padding="11,0,7,0">
+<DockPanel>
+<Grid Width="37" Height="37" Margin="0,0,9,0">
+<Border CornerRadius="6" Background="#163C37"/>
+<TextBlock Text="&#xE8D6;" FontFamily="Segoe Fluent Icons" FontSize="20" Foreground="#5DE4A0" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+<Rectangle RadiusX="6" RadiusY="6"><Rectangle.Fill><ImageBrush x:Name="Cover" Stretch="UniformToFill"/></Rectangle.Fill></Rectangle></Grid>
+<StackPanel Name="Transport" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+<Button Name="BackTrack" FontFamily="Segoe Fluent Icons" Content="&#xE892;" Width="29" Height="32" Padding="0" ToolTip="Previous track"/>
+<Grid Width="32" Height="32"><Ellipse Fill="#F3F7FF" Margin="1"/><Button Name="PlayTrack" FontFamily="Segoe Fluent Icons" Foreground="#09172D" Padding="0" FontSize="14" ToolTip="Play or pause"/></Grid>
+<Button Name="ForwardTrack" FontFamily="Segoe Fluent Icons" Content="&#xE893;" Width="29" Height="32" Padding="0" ToolTip="Next track"/>
+</StackPanel>
+<StackPanel VerticalAlignment="Center" Margin="0,0,4,0">
+<TextBlock Name="Song" Text="Spotify" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis"/>
+<TextBlock Name="Artist" Text="No track playing" Foreground="#B4C6DD" FontSize="11" TextTrimming="CharacterEllipsis"/>
+</StackPanel></DockPanel></Border></Grid></Border>
+<Border Name="CalendarCard" Style="{StaticResource card}" Canvas.Left="294" Height="196"><DockPanel>
+<DockPanel DockPanel.Dock="Top" Height="25"><Button Name="Next" DockPanel.Dock="Right" Content="›" FontSize="18" Width="27"/><Button Name="Prev" DockPanel.Dock="Right" Content="‹" FontSize="18" Width="27"/><Button Name="Month" HorizontalAlignment="Left" FontWeight="SemiBold" Foreground="#FF796D" FontSize="14" Padding="0" ToolTip="Today"/></DockPanel>
+<UniformGrid Name="Days" Rows="7" Columns="7" Margin="0,3,0,0"/></DockPanel></Border>
+<Border Name="SystemCard" Style="{StaticResource card}" Canvas.Top="206" Height="144"><DockPanel><DockPanel DockPanel.Dock="Bottom" Margin="2,6,2,0" Height="25"><Button DockPanel.Dock="Right" Name="ClearRam" FontWeight="SemiBold" Background="#28466B" Foreground="#DCEEFF" Padding="10,2" Content="Clear RAM" ToolTip="Trim Mauve's own working set. Windows may reload pages when needed."/><TextBlock Name="RamResult" FontSize="11" Foreground="#C4C9D2" VerticalAlignment="Center" Text="Mauve only"/></DockPanel><UniformGrid Name="Meters" Columns="4" Rows="1" VerticalAlignment="Center"/></DockPanel></Border>
+<Border Name="Checklist" Style="{StaticResource card}" Canvas.Left="294" Canvas.Top="206" Height="144"><DockPanel>
+<DockPanel DockPanel.Dock="Top"><TextBlock Name="Count" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="#B7BAC2"/><TextBlock Text="To-Do" FontWeight="Bold" FontSize="15" Foreground="#48AEFF"/></DockPanel>
+<Border DockPanel.Dock="Bottom" Background="#20FFFFFF" CornerRadius="8" Padding="7,1" Height="26"><DockPanel><Button Name="Add" Content="+" FontSize="17" DockPanel.Dock="Right"/><Grid><TextBlock Name="Hint" Text="Add a task" Foreground="#B7BAC2" VerticalAlignment="Center"/><TextBox Name="Input" Foreground="White" CaretBrush="White" Background="Transparent" BorderThickness="0" VerticalContentAlignment="Center" MaxLength="160" FontSize="13"/></Grid></DockPanel></Border>
+<ScrollViewer Margin="0,3" VerticalScrollBarVisibility="Auto"><StackPanel Name="Tasks"/></ScrollViewer>
+</DockPanel></Border>
+<Border Name="Weather" Style="{StaticResource card}" Canvas.Top="360" Height="94" ToolTip="Open-Meteo">
+<Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#275BA0" Offset="0"/><GradientStop Color="#508FC9" Offset=".68"/><GradientStop Color="#73AFDA" Offset="1"/></LinearGradientBrush></Border.Background>
+<Grid><StackPanel><TextBlock Text="Kolkata" FontWeight="SemiBold" FontSize="15"/><TextBlock Name="Temp" FontWeight="Light" FontSize="36"/></StackPanel><StackPanel HorizontalAlignment="Right" VerticalAlignment="Center"><TextBlock Name="Sky" Foreground="#FFE695" FontSize="28" HorizontalAlignment="Right"/><TextBlock Name="Conditions" Text="Updating…"/></StackPanel></Grid></Border>
+<Border Name="Network" Style="{StaticResource card}" Canvas.Left="294" Canvas.Top="360" Width="137" Height="94" Padding="11,9"><StackPanel><TextBlock Text="NETWORK" Foreground="#CCCFD7" FontSize="11"/><TextBlock Name="Down" FontSize="16" Margin="0,5,0,0" Foreground="#59B8FF"/><TextBlock Name="Up" Foreground="#FFC16F" FontSize="14"/></StackPanel></Border>
+<Border Name="Activity" Style="{StaticResource card}" Canvas.Left="441" Canvas.Top="360" Width="137" Height="94" Padding="11,9" ToolTip="Active time today while Mauve runs. Pauses after a minute idle."><StackPanel><TextBlock Text="SCREEN TIME" Foreground="#CCCFD7" FontSize="11"/><TextBlock Name="Screen" FontSize="23"/><TextBlock Text="Today" Foreground="#A8ABB2"/></StackPanel></Border>
+<Border Name="Github" Style="{StaticResource card}" Canvas.Top="464" Height="142" Padding="12,8"><DockPanel>
+<DockPanel Height="34" DockPanel.Dock="Top"><StackPanel DockPanel.Dock="Right"><TextBlock Name="Today" HorizontalAlignment="Right" FontWeight="Bold" FontSize="16" Foreground="#49D76C"/><TextBlock Name="TodayLabel" Foreground="#B5B7BF" FontSize="10"/></StackPanel><StackPanel><TextBlock Text="soumilibag" FontSize="14" FontWeight="SemiBold"/><TextBlock Name="Events" Text="Updating…" Foreground="#C0C2CA" FontSize="11"/></StackPanel></DockPanel>
+<UniformGrid Name="Heat" Columns="22" Rows="7" Margin="0,6,0,0"/></DockPanel></Border>
+<Border Name="Leetcode" Style="{StaticResource card}" Canvas.Top="464" Canvas.Left="294" Height="142" ToolTip="Distinct accepted problems per day. + means partial data. A dash means unknown."><StackPanel>
+<DockPanel><TextBlock Name="Solved" Foreground="#FFB03E" DockPanel.Dock="Right" VerticalAlignment="Center" FontWeight="SemiBold"/><TextBlock Text="LeetCode" FontSize="14" FontWeight="SemiBold"/></DockPanel>
+<TextBlock Name="Week" Text="Updating…" FontSize="11" Foreground="#C0C2CA"/>
+<UniformGrid Name="Bars" Columns="7" Rows="1" Height="84" Margin="0,2,0,0"/>
+</StackPanel></Border>
+</Canvas></Window>

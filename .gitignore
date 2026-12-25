@@ -1,0 +1,20 @@
+# Local builds and editor files
+*.exe
+*.pdb
+*.log
+*.tmp
+.vs/
+bin/
+obj/
+__pycache__/
+.env
+.env.*
+
+# Earlier wallpaper studies
+/arcade.py
+/options.py
+/wallpaper.py
+/*.png
+!/Mauve-preview.png
+!/Pocket Moon layout.png
+!/Pocket Moon XP 4K.png
